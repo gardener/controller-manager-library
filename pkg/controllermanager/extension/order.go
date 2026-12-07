@@ -105,11 +105,12 @@ func cycle(a []string) []string {
 	}
 	min := 0
 	for i, n := range a {
-		if strings.Compare(a[min], n) > 0 { // #nosec G602 -- i is always a valid index into a (range loop); min is always set from a prior i, so a[min] is safe
+		if strings.Compare(a[min], n) > 0 { // #nosec G602 -- min is always a valid index: set from range loop over a
 			min = i
 		}
 	}
-	return append(a[min:], append(a[:min], a[min])...)
+	minElem := a[min] // #nosec G602 -- min is always a valid index: set from range loop over a
+	return append(a[min:], append(a[:min], minElem)...)
 }
 
 func _order(elems map[string]OrderedElem, history []string, order *[]string, name string, after map[string][]string) error {
