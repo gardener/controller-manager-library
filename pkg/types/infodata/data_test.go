@@ -10,7 +10,6 @@ package infodata_test
 
 import (
 	"encoding/json"
-	"fmt"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
@@ -37,9 +36,8 @@ var _ = Describe("InfoData test", func() {
 			Expect(err).ToNot(HaveOccurred())
 			Expect(list.Set("cert", c)).ToNot(HaveOccurred())
 			Expect(list).To(HaveLen(1))
-			s, err := json.Marshal(list)
+			_, err = json.Marshal(list)
 			Expect(err).ToNot(HaveOccurred())
-			fmt.Printf("%s\n", s)
 		})
 
 		It("adds two cert info", func() {
@@ -112,10 +110,8 @@ var _ = Describe("InfoData test", func() {
 
 			Expect(list.Get("test")).To(Equal(simple.StringArray([]string{"bla", "blub"})))
 
-			s, err := json.Marshal(list)
+			_, err = json.Marshal(list)
 			Expect(err).ToNot(HaveOccurred())
-			fmt.Printf("%s\n", s)
-
 		})
 	})
 	Context("values", func() {
@@ -133,10 +129,8 @@ var _ = Describe("InfoData test", func() {
 
 			Expect(list.Get("test")).To(Equal(v))
 
-			s, err := json.Marshal(list)
+			_, err = json.Marshal(list)
 			Expect(err).ToNot(HaveOccurred())
-			fmt.Printf("%s\n", s)
-
 		})
 		It("adds and reads list values", func() {
 			list := infodata.InfoDataList{}
