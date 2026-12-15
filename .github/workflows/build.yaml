@@ -25,6 +25,7 @@ jobs:
       contents: read
     with:
       linter: gosec
+      go-version-file: go.work
       run: .ci/check
 
   test-and-build:
